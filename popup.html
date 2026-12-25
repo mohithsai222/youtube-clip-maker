@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Clip Cutter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="Clip Cutter" class="brand-icon" />
+        <div>
+          <h1>YouTube Clip Cutter</h1>
+          <p class="subtitle">Extract &amp; save any video segment</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Not on YouTube watch page -->
+    <section id="empty-state" class="card empty-state hidden">
+      <div class="empty-icon">🎬</div>
+      <h2>Open a YouTube Video</h2>
+      <p>Navigate to any <code>youtube.com/watch</code> video to select start &amp; end timestamps and cut a clip.</p>
+      <button id="open-youtube-btn" class="btn btn-primary full-width">Open YouTube</button>
+    </section>
+
+    <!-- Active YouTube Watch View -->
+    <main id="main-view" class="hidden">
+      <section class="card video-card">
+        <div class="video-title" id="video-title">Loading video...</div>
+        <div class="video-meta">
+          <span>Now: <strong id="current-time">00:00</strong></span>
+          <span>Total: <strong id="total-duration">00:00</strong></span>
+        </div>
+      </section>
+
+      <!-- Recording Progress -->
+      <section id="recording-card" class="card recording-card hidden">
+        <div class="rec-header">
+          <span class="rec-badge"><span class="rec-dot"></span> Recording Clip</span>
+          <span id="rec-percent">0%</span>
+        </div>
+        <div class="rec-range" id="rec-range">00:00 &rarr; 00:00</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="rec-progress-bar"></div>
+        </div>
+        <div class="rec-actions">
+          <button id="rec-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button id="rec-save-btn" class="btn btn-primary">Stop &amp; Save</button>
+        </div>
+      </section>
+
+      <!-- Clip Selector -->
+      <section id="selector-card" class="card">
+        <div class="field-group">
+          <label for="start-input">Start Time</label>
+          <div class="input-row">
+            <input id="start-input" type="text" placeholder="05:20" value="00:00" spellcheck="false" />
+            <button id="set-start-btn" class="btn btn-chip" title="Use current video time">Use Current</button>
+            <button id="jump-start-btn" class="btn btn-icon" title="Jump video to Start">&#9654;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="end-input">End Time</label>
+          <div class="input-row">
+            <input id="end-input" type="text" placeholder="06:30" value="00:30" spellcheck="false" />
+            <button id="set-end-btn" class="btn btn-chip" title="Use current video time">Use Current</button>
+            <button id="jump-end-btn" class="btn btn-icon" title="Jump video to End">&#9654;</button>
+          </div>
+        </div>
+
+        <div class="summary-bar">
+          <span id="clip-duration-label">Clip length: 00:30</span>
+          <span class="format-hint">Output: .webm</span>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden"></div>
+
+        <div class="action-row">
+          <button id="preview-btn" class="btn btn-secondary">Preview</button>
+          <button id="cut-btn" class="btn btn-primary">Cut &amp; Extract Clip</button>
+        </div>
+      </section>
+
+      <!-- Recent Clips -->
+      <section class="card history-card">
+        <div class="history-header">
+          <h3>Recent Clips</h3>
+          <button id="clear-history-btn" class="link-btn">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">No clips cut yet.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
